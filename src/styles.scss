@@ -1,0 +1,75 @@
+// src/styles.scss
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:      #0a0c0f;
+  --bg2:     #111318;
+  --bg3:     #181c23;
+  --border:  #1e2530;
+  --border2: #2a3040;
+  --accent:  #00e5ff;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --warn:    #f59e0b;
+  --danger:  #ef4444;
+  --text:    #e8eaf0;
+  --text2:   #8892a4;
+  --text3:   #4a5568;
+  --card:    #12151c;
+  --mono:    'Space Mono', monospace;
+  --sans:    'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Scan-line ambient overlay
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 229, 255, 0.012) 2px,
+    rgba(0, 229, 255, 0.012) 4px
+  );
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+// Animations
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+// Page entry animation
+router-outlet + * {
+  animation: fadeUp 0.25s ease both;
+}
+
+// Global utility
+a { color: inherit; }
+button { font-family: var(--sans); }
